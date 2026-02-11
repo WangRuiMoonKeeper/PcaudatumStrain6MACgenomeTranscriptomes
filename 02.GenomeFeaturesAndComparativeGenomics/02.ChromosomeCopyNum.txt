@@ -1,0 +1,8 @@
+. ~/.bashrc && conda activate samtools
+
+for chr in $(grep '>' PcauMAC.fa | awk -F '>' '{print $2}')
+do
+    samtools view -hb -@ 4 -q 1 -b z01.IlluminaAlignGenome.sorted.bam $chr  > $chr.reads.bam
+    ChrCount=$(samtools view -c $chr.reads.bam)
+    echo $chr $ChrCount >>z01.ChrnameAndUniqueMappedReadsAmount.tsv
+done

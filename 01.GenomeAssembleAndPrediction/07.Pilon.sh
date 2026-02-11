@@ -1,0 +1,11 @@
+java -Xmx50G -jar pilon-1.24.jar \
+    --genome draft_genome.fasta \
+    --frags aligned.bam \
+    --output polished_genome \
+    --outdir ./pilon_output \
+    --changes \
+    --vcf \
+    --fix all \
+    --threads 8 \
+    --mindepth 10 \
+    --minmq 20

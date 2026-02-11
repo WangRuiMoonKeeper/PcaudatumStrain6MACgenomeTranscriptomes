@@ -1,0 +1,23 @@
+/gpfshddpool/home/wangrui/anaconda3/envs/eggnogmapper/bin/emapper.py -i Pcaudatum.pep --itype proteins --output PcauEGGNOG --output_dir ./ --cpu 28
+
+pep=$1
+cores=$2
+
+/gpfshddpool/home/wangrui/My_softwares/01.Interproscan/interproscan-5.76-107.0/interproscan.sh \
+    -cpu $cores \
+    --iprlookup \
+    --pathways \
+    --goterms \
+    -dp \
+    --output-dir ./ \
+    --input $pep \
+    --seqtype p
+
+pep=$1
+diamond blastp \
+  -d ~/z02.PepDB/uniprotsprotANDuniprottremblANDnr.dmnd \
+  -q $pep \
+  -o $pep.diamond2.uniprotsprotANDuniprottremblANDnr.xml \
+  -f 5 \
+  --max-target-seqs 20 \
+  -p 16

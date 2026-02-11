@@ -1,0 +1,1 @@
+emapper.py -i Pcaudatum.pep --itype proteins --output PcauEGGNOG --output_dir ./ --cpu 28
