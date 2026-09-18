@@ -42,10 +42,10 @@ for (time in c("Time4h","Time10h","Time12h","Time13h",'Time14h')){
 for (time in c("Time15h","Time16h","Time17h","Time18h")){
   dflongsplit[dflongsplit==time]='FRG'
 }
-for (time in c("Time23h","Time48h")){
+for (time in c("Time23h")){
   dflongsplit[dflongsplit==time]='DEV1'
 }
-for (time in c('Time72h')){
+for (time in c('Time72h',"Time48h")){
   dflongsplit[dflongsplit==time]='DEV2/3'
 }
 for (time in c('Time96h','Time120h')){
